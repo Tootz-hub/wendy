@@ -1,269 +1,259 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>[ TRANSMISSION SÉCURISÉE ] · Pour Wendy</title>
+<title>Joyeux anniversaire Martina</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,700;0,9..144,900;1,9..144,700;1,9..144,900&family=Karla:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#000000;
-    --panel:#04090a;
-    --green:#28ff92;
-    --green-b:#7dffbe;
-    --green-dim:#0f9a56;
-    --green-txt:#b6f7d3;
-    --label:#4fce8e;
-    --glow:rgba(40,255,146,.55);
-    --smoke:rgba(182,247,211,.55);
+    --rose:#FF4F94;
+    --bonbon:#FFC3DD;
+    --peche:#FF9A76;
+    --soleil:#FFD36E;
+    --or:#E8B04B;
+    --creme:#FFF7FA;
+    --encre:#5A2340;
   }
-  *{box-sizing:border-box}
-  html,body{margin:0}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
   body{
-    min-height:100dvh; background:var(--bg); color:var(--green-txt);
-    font-family:"Space Mono",monospace;
-    display:flex; flex-direction:column; align-items:center;
-    padding:30px 18px 46px; overflow-x:hidden; -webkit-tap-highlight-color:transparent;
+    min-height:100dvh;
+    font-family:'Karla',system-ui,sans-serif;
+    color:var(--encre);
+    background:
+      radial-gradient(130% 90% at 50% 0%, #FFE9C9 0%, #FFC3DD 42%, #FF7FB4 78%, #F2559A 100%);
+    display:flex;align-items:center;justify-content:center;
+    padding:28px 16px 44px;
+    overflow-x:hidden;
   }
-  #matrix{position:fixed; inset:0; z-index:0; opacity:.55}
-  body::before{content:""; position:fixed; inset:0; z-index:1; pointer-events:none;
-    background:radial-gradient(70% 60% at 50% 30%, transparent 0%, rgba(0,0,0,.55) 78%, #000 100%);}
-  /* scanlines */
-  body::after{content:""; position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.35;
-    background:repeating-linear-gradient(0deg, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.35) 2px 3px);}
-  .stage{position:relative; z-index:2; width:100%; max-width:430px}
+  /* rayures de parasol, très douces */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(90deg, rgba(255,255,255,.10) 0 16px, transparent 16px 46px);
+    mix-blend-mode:soft-light;
+  }
+  .scene{width:100%;max-width:420px;position:relative;z-index:2;}
 
-  .tag{
-    display:block; text-align:center; font-family:"Share Tech Mono",monospace;
-    letter-spacing:.26em; font-size:12px; color:var(--green);
-    text-shadow:0 0 8px var(--glow); margin-bottom:20px;
+  .ticket{
+    background:var(--creme);
+    border-radius:24px;
+    padding:26px 22px 24px;
+    box-shadow:0 26px 60px rgba(150,25,85,.35), 0 0 0 1px rgba(255,255,255,.7) inset;
+    position:relative;
+    animation:rise .7s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+  /* ourlet festonné haut + bas */
+  .ticket::before,.ticket::after{
+    content:"";position:absolute;left:0;right:0;height:12px;
+    background:radial-gradient(circle at 10px 14px, var(--creme) 9px, transparent 10px) repeat-x;
+    background-size:20px 12px;
+  }
+  .ticket::before{top:-10px;transform:rotate(180deg);}
+  .ticket::after{bottom:-10px;background-position:0 -2px;
+    background:radial-gradient(circle at 10px -2px, var(--creme) 9px, transparent 10px) repeat-x;
+    background-size:20px 12px;}
+
+  .eyebrow{
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;
+    color:var(--rose);margin:0 0 10px;
   }
   h1{
-    font-family:"Share Tech Mono",monospace; text-align:center; margin:0 0 4px;
-    font-size:clamp(40px,13vw,66px); line-height:.98; letter-spacing:.04em; color:#eafff2;
-    text-shadow:0 0 6px var(--green), 0 0 22px var(--glow);
-    animation:flick 5s infinite steps(1);
+    font-family:'Fraunces',serif;font-optical-sizing:auto;font-weight:900;
+    font-size:clamp(38px,13vw,54px);line-height:.92;margin:0;
+    color:var(--rose);
+    text-shadow:2px 2px 0 rgba(255,255,255,.9), 4px 4px 0 var(--bonbon);
   }
-  h1 .glitch{position:relative; display:inline-block}
-  @keyframes flick{0%,96%,100%{opacity:1}97%{opacity:.6}98%{opacity:1}99%{opacity:.75}}
-
-  .boot{
-    font-family:"Share Tech Mono",monospace; font-size:14px; line-height:1.7;
-    color:var(--green); max-width:340px; margin:18px auto 4px; text-shadow:0 0 6px rgba(40,255,146,.3);
+  h1 em{
+    display:block;font-style:italic;font-weight:900;
+    font-size:.56em;color:var(--peche);
+    transform:rotate(-3.5deg);transform-origin:left;margin-top:8px;
+    text-shadow:none;
   }
-  .boot p{margin:0; opacity:0; animation:type .35s forwards}
-  .boot p:nth-child(1){animation-delay:.15s}
-  .boot p:nth-child(2){animation-delay:.6s}
-  .boot p:nth-child(3){animation-delay:1.05s}
-  .boot p:nth-child(4){animation-delay:1.5s}
-  .boot b{color:#eafff2}
-  @keyframes type{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
-  .cursor{display:inline-block; width:9px; height:15px; background:var(--green); margin-left:3px; vertical-align:-2px; animation:blink 1s steps(1) infinite; box-shadow:0 0 8px var(--glow)}
-  @keyframes blink{50%{opacity:0}}
+  .sub{margin:16px 0 0;font-size:15px;line-height:1.5;color:#8A5A73;}
+  .rule{margin:20px 0 16px;border:0;height:0;border-top:2px dashed rgba(255,79,148,.3);}
 
-  .prompt{text-align:center; color:var(--smoke); font-size:13px; letter-spacing:.06em; margin:20px auto 22px; max-width:320px}
-  .prompt .a{color:var(--green)}
-
-  /* encrypted scratch card */
-  .card-stack{position:relative; width:100%; border-radius:6px; overflow:hidden;
-    box-shadow:0 0 0 1px rgba(40,255,146,.35) inset, 0 0 34px rgba(40,255,146,.12), 0 20px 50px rgba(0,0,0,.6);}
-  .mission{
-    position:relative; background:var(--panel); padding:24px 20px 26px; text-align:left; border-radius:6px;
+  .scratch-wrap{
+    position:relative;border-radius:18px;overflow:hidden;
+    box-shadow:0 0 0 2px rgba(255,79,148,.16) inset;
+    touch-action:none;
   }
-  .mission::before{content:""; position:absolute; inset:7px; border:1px solid rgba(40,255,146,.22); border-radius:4px; pointer-events:none}
-  .term-top{font-family:"Share Tech Mono",monospace; text-align:center; font-size:12px; letter-spacing:.16em;
-    color:var(--green); text-shadow:0 0 8px var(--glow); margin-bottom:16px}
-  .line{font-size:14.5px; line-height:1.6; color:var(--green-txt); margin:0 auto 16px; text-align:center; max-width:320px}
-  .line em{color:var(--green); font-style:normal; text-shadow:0 0 6px rgba(40,255,146,.4)}
-
-  .bigtime{font-family:"Share Tech Mono",monospace; text-align:center; color:#eafff2; line-height:1.15;
-    font-size:clamp(23px,7.4vw,31px); letter-spacing:.03em; margin:6px auto 8px;
-    text-shadow:0 0 8px var(--green), 0 0 22px var(--glow)}
-  .bigtime b{color:var(--green)}
-  .subtime{text-align:center; font-size:13px; color:var(--smoke); margin:0 auto 18px}
-  .subtime em{color:var(--green); font-style:normal}
-  .alert{border:1px dashed rgba(40,255,146,.45); border-radius:5px; background:rgba(40,255,146,.06);
-    padding:12px 14px; margin:4px auto 18px; max-width:330px; text-align:center;
-    font-size:13.5px; line-height:1.55; color:var(--green-txt)}
-  .alert b{color:#eafff2; text-shadow:0 0 8px var(--glow)}
-  .alert .warn{color:var(--green); font-size:14px}
-
-  .field{display:flex; gap:10px; align-items:baseline; font-size:13.5px; border-top:1px dashed rgba(40,255,146,.2); padding:10px 4px}
-  .field .k{font-family:"Share Tech Mono",monospace; color:var(--label); letter-spacing:.1em; font-size:11px; flex:0 0 84px}
-  .field .v{color:var(--green-txt); line-height:1.4}
-  .field .v i{color:var(--green); font-style:normal; padding:0 3px}
-
-  .seal{font-family:"Share Tech Mono",monospace; text-align:center; font-size:clamp(19px,5.6vw,24px);
-    letter-spacing:.08em; color:#eafff2; margin:20px auto 0; text-shadow:0 0 10px var(--green), 0 0 26px var(--glow)}
-  .whisper{text-align:center; font-family:"Space Mono",monospace; font-style:italic; font-size:12.5px;
-    color:var(--smoke); line-height:1.55; margin:12px auto 0; max-width:320px}
-  .whisper .a{color:var(--green); font-style:normal}
-
-  #scratch{position:absolute; inset:0; width:100%; height:100%; cursor:crosshair; touch-action:none; border-radius:6px; transition:opacity .55s ease}
-
-  .hint{text-align:center; margin:16px auto 0; font-family:"Share Tech Mono",monospace; font-size:12px;
-    letter-spacing:.12em; color:var(--green); text-shadow:0 0 6px rgba(40,255,146,.35); transition:opacity .4s ease}
-  :focus-visible{outline:2px solid var(--green); outline-offset:3px}
-
-  .footer{margin-top:30px; text-align:center; font-family:"Share Tech Mono",monospace; font-size:12px;
-    letter-spacing:.16em; color:var(--label)}
-  .footer .small{display:block; margin-top:6px; color:var(--smoke); letter-spacing:.05em; font-family:"Space Mono",monospace}
-
-  .revealed .hint{opacity:0; pointer-events:none}
-  .card-stack.pop .mission{animation:pop .5s cubic-bezier(.2,.9,.3,1.3)}
-  @keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.012)}100%{transform:scale(1)}}
-  #confetti{position:fixed; inset:0; pointer-events:none; z-index:6}
-
-  @media (prefers-reduced-motion: reduce){
-    h1,.boot p,.cursor,.card-stack.pop .mission{animation:none}
-    .boot p{opacity:1}
-    #scratch{transition:none}
+  .prize{
+    padding:28px 18px;text-align:center;
+    background:linear-gradient(160deg,#FFF0F6, #FFE3D2);
   }
+  .prize .mare{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:900;
+    font-size:15px;letter-spacing:.02em;color:var(--peche);
+    margin:0 0 8px;transform:rotate(-2deg);
+  }
+  .prize .detail em{font-style:italic;color:var(--rose);font-weight:600;}
+  .prize .big{
+    font-family:'Fraunces',serif;font-weight:900;
+    font-size:clamp(24px,7.4vw,30px);line-height:1.08;
+    color:var(--encre);margin:0;
+  }
+  .prize .big span{color:var(--rose);font-style:italic;}
+  .prize .detail{margin:12px 0 0;font-size:14.5px;line-height:1.6;color:#8A5A73;}
+  .prize .detail strong{color:var(--encre);}
+  .prize .stamp{
+    display:inline-block;margin-top:16px;
+    border:2px solid var(--rose);color:var(--rose);
+    border-radius:999px;padding:7px 14px;
+    font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    transform:rotate(-2.5deg);background:rgba(255,255,255,.65);
+  }
+  canvas#sand{position:absolute;inset:0;width:100%;height:100%;cursor:grab;display:block;}
+  canvas#sand:active{cursor:grabbing;}
+  .hint{
+    position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);
+    text-align:center;pointer-events:none;
+    font-weight:800;font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:#A6684F;text-shadow:0 1px 0 rgba(255,255,255,.6);
+    transition:opacity .35s ease;
+  }
+  .hint b{display:block;font-size:26px;letter-spacing:0;margin-bottom:6px;}
+  .revealed .hint,.revealed canvas#sand{opacity:0;transition:opacity .5s;pointer-events:none;}
+  .revealed .scratch-wrap{animation:pop .5s cubic-bezier(.2,1.4,.4,1);}
+  @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.035)}100%{transform:scale(1)}}
+
+  .signed{
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;
+    margin:20px 0 0;
+  }
+  .signed span{font-family:'Fraunces',serif;font-style:italic;font-weight:700;font-size:17px;color:var(--rose);}
+  .signed i{color:var(--soleil);font-style:normal;}
+  .foot{margin:14px 0 0;text-align:center;font-size:12px;letter-spacing:.05em;color:#B98AA3;}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:9;}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+  :focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:8px;}
 </style>
 </head>
 <body>
-  <canvas id="matrix" aria-hidden="true"></canvas>
+<canvas id="confetti"></canvas>
+<div class="scene">
+  <div class="ticket" id="ticket">
+    <p class="eyebrow">Gratta e vinci · edizione speciale · girls only</p>
+    <h1>Martina<em>tanti auguri</em></h1>
+    <p class="sub">On t'a caché quelque chose là-dessous. Alors <strong>gratta</strong>, bella 💅</p>
+    <hr class="rule">
 
-  <main class="stage" id="stage">
-    <span class="tag">[ TRANSMISSION SÉCURISÉE ]</span>
-    <h1><span class="glitch">TOP SECRET</span></h1>
-
-    <div class="boot">
-      <p>&gt; connexion établie...</p>
-      <p>&gt; destinataire : <b>WENDY</b></p>
-      <p>&gt; niveau d'accès : <b>MAXIMAL</b></p>
-      <p>&gt; message chiffré reçu<span class="cursor"></span></p>
-    </div>
-
-    <p class="prompt"><span class="a">//</span> gratte la zone chiffrée pour <span class="a">décrypter</span> le message.</p>
-
-    <div class="card-stack" id="cardStack">
-      <div class="mission" id="mission">
-        <div class="term-top">&gt;&gt; DÉCRYPTAGE RÉUSSI</div>
-        <p class="line">Pour ton anniversaire, on t'embarque dans une <em>opération tenue secrète</em>.</p>
-
-        <div class="bigtime">MERCREDI <b>8 JUILLET</b><br>17H00</div>
-
-        <div class="alert"><span class="warn">⚠ CONSIGNE PRIORITAIRE</span><br>Sois prête <b>ET à la maison à 17h00 PILE</b>.<br>On part à 17h, pas plus tard — <b>on ne t'attend pas&nbsp;!</b></div>
-
-        <div class="field"><span class="k">CE SOIR-LÀ</span><span class="v">N'organise <b>rien</b> — garde ta soirée 100% libre pour nous.</span></div>
-        <div class="field"><span class="k">ÉQUIPAGE</span><span class="v">Maman <i>·</i> Papa <i>·</i> Rémy <i>·</i> Sindhy <i>&amp;</i> Chris</span></div>
-
-        <div class="seal">JOYEUX ANNIVERSAIRE</div>
-        <p class="whisper"><span class="a">//</span> le reste est classé secret-défense.<br>indice unique : prépare-toi pour un beau hold-up. 💰</p>
+    <div class="scratch-wrap" id="wrap">
+      <div class="prize">
+        <p class="mare">Mare mia !</p>
+        <p class="big">Une journée <span>plage privée</span><br>rien que nous 4</p>
+        <p class="detail">Transat, spritz au frais, <em>dolce far niente</em> à plein temps.<br>
+        <strong>Tu choisis le jour. Tu choisis le spot.</strong><br>
+        Nous, on suit. Andiamo.</p>
+        <span class="stamp">Tanti auguri, bellissima</span>
       </div>
-      <canvas id="scratch" role="img" aria-label="Zone chiffrée : gratte pour décrypter le message"></canvas>
+      <canvas id="sand" aria-label="Zone à gratter"></canvas>
+      <div class="hint" id="hint"><b>🐚</b>Gratta e vinci</div>
     </div>
 
-    <p class="hint" id="hint">&gt;_ gratte pour décrypter</p>
-
-    <div class="footer">TRANSMISSION SÉCURISÉE<span class="small">— ton équipage</span></div>
-  </main>
-
-  <canvas id="confetti" aria-hidden="true"></canvas>
+    <div class="signed">
+      <span>Andréa</span><i>♡</i><span>Morgane</span><i>♡</i><span>Sindhy</span>
+    </div>
+    <p class="foot">Valable <em>quando vuoi</em> · senza scadenza</p>
+  </div>
+</div>
 
 <script>
 (function(){
+  var canvas=document.getElementById('sand'),wrap=document.getElementById('wrap'),ticket=document.getElementById('ticket');
+  var ctx=canvas.getContext('2d'),revealed=false,drawing=false,ready=false;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---- matrix rain ---- */
-  (function(){
-    var c=document.getElementById('matrix'), x=c.getContext('2d');
-    var W,H,cols,drops,fs=16;
-    var glyphs='アカサタナハマヤラワガザダバパ0123456789ABCDEF$%#*+=<>{}'.split('');
-    function fit(){W=c.width=innerWidth;H=c.height=innerHeight;cols=Math.floor(W/fs);drops=[];for(var i=0;i<cols;i++)drops[i]=Math.random()*-H/fs;}
-    fit(); window.addEventListener('resize',fit);
-    function frame(){
-      x.fillStyle='rgba(0,0,0,.08)'; x.fillRect(0,0,W,H);
-      x.font=fs+'px "Share Tech Mono", monospace';
-      for(var i=0;i<cols;i++){
-        var g=glyphs[Math.floor(Math.random()*glyphs.length)];
-        var y=drops[i]*fs;
-        x.fillStyle=Math.random()>0.975?'#d6ffe4':'#1cbf6b';
-        x.fillText(g,i*fs,y);
-        if(y>H && Math.random()>0.975) drops[i]=0;
-        drops[i]++;
-      }
-    }
-    if(reduce){ x.fillStyle='#000';x.fillRect(0,0,W,H);
-      x.font=fs+'px "Share Tech Mono", monospace'; x.fillStyle='#0f7a44';
-      for(var i=0;i<cols;i++)for(var j=0;j<H/fs;j+=3)if(Math.random()>.85)x.fillText(glyphs[(i+j)%glyphs.length],i*fs,j*fs);
-    } else { setInterval(frame,60); }
-  })();
-
-  /* ---- scratch to decrypt ---- */
-  var cardStack=document.getElementById('cardStack');
-  var mission=document.getElementById('mission');
-  var canvas=document.getElementById('scratch');
-  var ctx=canvas.getContext('2d');
-  var stage=document.getElementById('stage');
-  var revealed=false, drawing=false, ready=false;
-  var chars='アカサ01#$%<>=*+ABCDEF'.split('');
-
-  function paintFoil(w,h){
-    ctx.globalCompositeOperation='source-over';
-    ctx.fillStyle='#03070a'; ctx.fillRect(0,0,w,h);
-    // faint scrambled code
-    ctx.font='14px "Share Tech Mono", monospace';
-    for(var yy=16; yy<h; yy+=18){
-      for(var xx=6; xx<w; xx+=15){
-        ctx.fillStyle='rgba(28,191,107,'+(0.10+Math.random()*0.28)+')';
-        ctx.fillText(chars[Math.floor(Math.random()*chars.length)], xx, yy);
-      }
-    }
-    ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillStyle='rgba(40,255,146,.95)';
-    ctx.font='18px "Share Tech Mono", monospace';
-    ctx.fillText('/// ZONE CHIFFRÉE ///', w/2, h/2-12);
-    ctx.fillStyle='rgba(182,247,211,.85)';
-    ctx.font='13px "Share Tech Mono", monospace';
-    ctx.fillText('gratte pour décrypter', w/2, h/2+14);
-    ctx.textAlign='start'; ctx.textBaseline='alphabetic';
-  }
-  function sizeCanvas(){
-    if(revealed)return;
-    var r=mission.getBoundingClientRect();
+  function paintSand(){
+    var r=wrap.getBoundingClientRect();
     var dpr=Math.min(window.devicePixelRatio||1,2);
     canvas.width=Math.max(1,Math.round(r.width*dpr));
     canvas.height=Math.max(1,Math.round(r.height*dpr));
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    paintFoil(r.width,r.height); ready=true;
+    var w=r.width,h=r.height;
+    var g=ctx.createLinearGradient(0,0,w,h);
+    g.addColorStop(0,'#F6DCC4');g.addColorStop(.5,'#F0C9AE');g.addColorStop(1,'#E8B79E');
+    ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    for(var i=0;i<Math.round(w*h/7);i++){
+      var x=Math.random()*w,y=Math.random()*h,a=Math.random();
+      ctx.fillStyle=a>.5?'rgba(255,255,255,'+(a*.4)+')':'rgba(160,95,80,'+(a*.25)+')';
+      ctx.fillRect(x,y,1.2,1.2);
+    }
+    ctx.strokeStyle='rgba(190,120,110,.2)';ctx.lineWidth=1.4;
+    for(var k=0;k<7;k++){
+      ctx.beginPath();var y0=Math.random()*h;ctx.moveTo(0,y0);
+      for(var x2=0;x2<=w;x2+=12){ctx.lineTo(x2,y0+Math.sin(x2/26+k)*4);}
+      ctx.stroke();
+    }
+    // quelques paillettes dorées dans le sable
+    for(var s=0;s<40;s++){
+      ctx.fillStyle='rgba(232,176,75,'+(0.25+Math.random()*0.4)+')';
+      ctx.beginPath();ctx.arc(Math.random()*w,Math.random()*h,0.8+Math.random()*1.2,0,Math.PI*2);ctx.fill();
+    }
+    ctx.globalCompositeOperation='destination-out';
+    ready=true;
   }
-  function pos(e){var r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
-  function scratch(x,y){ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(x,y,27,0,Math.PI*2);ctx.fill();}
-  var last=0;
+
+  function pos(e){var r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+  var last=null;
+  function scratch(p){
+    ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=34;
+    ctx.beginPath();
+    if(last){ctx.moveTo(last.x,last.y);}else{ctx.moveTo(p.x-.1,p.y-.1);}
+    ctx.lineTo(p.x,p.y);ctx.stroke();
+    ctx.beginPath();ctx.arc(p.x,p.y,17,0,Math.PI*2);ctx.fill();
+    last=p;
+  }
+  function cleared(){
+    var d=ctx.getImageData(0,0,canvas.width,canvas.height).data,n=0,t=0;
+    for(var i=3;i<d.length;i+=40){t++;if(d[i]<40)n++;}
+    return n/t;
+  }
   function maybeReveal(){
-    var now=Date.now(); if(now-last<180)return; last=now;
-    var w=canvas.width,h=canvas.height,img=ctx.getImageData(0,0,w,h).data,clear=0,total=0;
-    for(var i=3;i<img.length;i+=160){total++; if(img[i]<128)clear++;}
-    if(total && clear/total>0.5) doReveal();
+    if(revealed)return;
+    if(cleared()>.52){
+      revealed=true;ticket.classList.add('revealed');
+      var hint=document.getElementById('hint');
+      hint.style.opacity=0;
+      setTimeout(function(){hint.style.display='none';},520);
+      if(!reduce)burst();
+    }
   }
-  function doReveal(){
-    if(revealed)return; revealed=true;
-    canvas.style.opacity='0'; stage.classList.add('revealed');
-    setTimeout(function(){canvas.remove();},560);
-    if(!reduce){cardStack.classList.add('pop'); burst();}
-  }
-  canvas.addEventListener('pointerdown',function(e){if(revealed)return;drawing=true;canvas.setPointerCapture(e.pointerId);var p=pos(e);scratch(p.x,p.y);});
-  canvas.addEventListener('pointermove',function(e){if(!drawing||revealed)return;var p=pos(e);scratch(p.x,p.y);maybeReveal();});
-  window.addEventListener('pointerup',function(){if(drawing){drawing=false;if(!revealed)maybeReveal();}});
-  var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(sizeCanvas,150);});
-  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(sizeCanvas);}
-  window.addEventListener('load',function(){if(!ready)sizeCanvas();});
-  setTimeout(function(){if(!ready)sizeCanvas();},500);
+  canvas.addEventListener('pointerdown',function(e){
+    if(revealed)return;drawing=true;last=null;
+    try{canvas.setPointerCapture(e.pointerId);}catch(err){}
+    document.getElementById('hint').style.opacity=0;
+    scratch(pos(e));
+  });
+  canvas.addEventListener('pointermove',function(e){if(!drawing||revealed)return;scratch(pos(e));maybeReveal();});
+  window.addEventListener('pointerup',function(){if(drawing){drawing=false;last=null;if(!revealed)maybeReveal();}});
+
+  var rt;window.addEventListener('resize',function(){if(revealed)return;clearTimeout(rt);rt=setTimeout(paintSand,180);});
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(paintSand);}
+  window.addEventListener('load',function(){if(!ready)paintSand();});
+  setTimeout(function(){if(!ready)paintSand();},400);
 
   function burst(){
     var c=document.getElementById('confetti'),cx=c.getContext('2d');
     var W=c.width=innerWidth,H=c.height=innerHeight;
-    var gl='01アカ#$*'.split(''),p=[];
-    for(var i=0;i<70;i++)p.push({x:Math.random()*W,y:-20-Math.random()*H*.4,ch:gl[i%gl.length],vy:2+Math.random()*3.4,vx:-1+Math.random()*2,br:Math.random()>.7});
-    cx.font='16px "Share Tech Mono", monospace'; var f=0;
+    var chars=['🐚','💖','⛱️','🌸','🍹','✨','🩷'];
+    var p=[];
+    for(var i=0;i<44;i++){
+      p.push({x:Math.random()*W,y:-30-Math.random()*H*.5,ch:chars[i%chars.length],
+              vy:1.6+Math.random()*2.6,vx:-.8+Math.random()*1.6,r:Math.random()*6,vr:-.06+Math.random()*.12,s:16+Math.random()*12});
+    }
+    var f=0;
     (function loop(){
-      cx.clearRect(0,0,W,H); f++;
-      for(var i=0;i<p.length;i++){var q=p[i];q.x+=q.vx;q.y+=q.vy;q.vy+=.02;cx.fillStyle=q.br?'#d6ffe4':'#28ff92';cx.fillText(q.ch,q.x,q.y);}
-      if(f<250)requestAnimationFrame(loop); else cx.clearRect(0,0,W,H);
+      cx.clearRect(0,0,W,H);f++;
+      for(var i=0;i<p.length;i++){
+        var q=p[i];q.x+=q.vx;q.y+=q.vy;q.vy+=.015;q.r+=q.vr;
+        cx.save();cx.translate(q.x,q.y);cx.rotate(q.r);
+        cx.font=q.s+'px serif';cx.textAlign='center';cx.fillText(q.ch,0,0);cx.restore();
+      }
+      if(f<260)requestAnimationFrame(loop);else cx.clearRect(0,0,W,H);
     })();
   }
 })();
